@@ -26,19 +26,19 @@ export default function AddWordForm({ onWordAdded, demo }: AddWordFormProps) {
     }
 
     setLoading(true);
-    setStatus('Looking up translation and phonetics...');
+        setStatus('Buscando traducao e fonetica...');
 
     try {
       const result = await addWordSmart(originalText.trim());
       if (result) {
-        setStatus(`"${result.original_text}" added! Translation: ${result.translation || '—'}`);
+        setStatus(`"${result.original_text}" adicionada! Traducao: ${result.translation || '—'}`);
         setOriginalText('');
         onWordAdded();
       } else {
-        setStatus('Failed to add word. Are you logged in?');
+        setStatus('Erro ao adicionar. Voce esta logado?');
       }
     } catch {
-      setStatus('Error adding word.');
+      setStatus('Erro ao adicionar palavra.');
     } finally {
       setLoading(false);
       setTimeout(() => setStatus(null), 4000);
@@ -50,7 +50,7 @@ export default function AddWordForm({ onWordAdded, demo }: AddWordFormProps) {
       <form onSubmit={handleSubmit} className="flex gap-2">
         <input
           type="text"
-          placeholder="Type any English word..."
+          placeholder="Digite uma palavra em ingles..."
           value={originalText}
           onChange={(e) => setOriginalText(e.target.value)}
           className="flex-1 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
@@ -65,18 +65,18 @@ export default function AddWordForm({ onWordAdded, demo }: AddWordFormProps) {
           {loading ? (
             <>
               <Loader2 className="animate-spin" size={16} />
-              Adding...
+              Adicionando...
             </>
           ) : (
             <>
               <Sparkles size={16} />
-              Add Word
+              Adicionar
             </>
           )}
         </button>
       </form>
       {status && (
-        <p className={`mt-2 text-sm ${status.includes('added') ? 'text-emerald-400' : 'text-amber-400'}`}>
+        <p className={`mt-2 text-sm ${status.includes('adicionada') ? 'text-emerald-400' : 'text-amber-400'}`}>
           {status}
         </p>
       )}
