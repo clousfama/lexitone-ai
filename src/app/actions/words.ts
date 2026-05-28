@@ -44,12 +44,16 @@ async function fetchWordDetails(word: string): Promise<WordDetails> {
           model: 'gpt-4o-mini',
           messages: [
             {
+              role: 'system',
+              content: 'Voce e um especialista em falsos cognatos entre ingles e portugues brasileiro. Para cada palavra, priorize o significado que confunde falantes de portugues (ex: "kind" = "tipo/especie", nao "gentil"; "data" = "dados/informacoes", nao "data"; "pretend" = "fingir", nao "pretender"). Liste TODOS os significados possiveis separados por barra.',
+            },
+            {
               role: 'user',
-              content: `Translate the English word "${word}" to Brazilian Portuguese. Also provide the IPA phonetic transcription. Return ONLY valid JSON: {"translation": "tradução", "phonetic": "/fonética/"}`,
+              content: `Traduza a palavra inglesa "${word}" para portugues brasileiro, priorizando falsos cognatos e significados que confundem brasileiros. Tambem forneça a transcrição fonetica IPA. Retorne APENAS JSON valido: {"translation": "traducao com todos os significados", "phonetic": "/fonetica/"}`,
             },
           ],
           response_format: { type: 'json_object' },
-          max_tokens: 100,
+          max_tokens: 150,
         }),
         signal: AbortSignal.timeout(10000),
       });
